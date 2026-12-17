@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 — Simon &amp; Nabina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-top: #fff5f8;
+      --bg-mid: #fde8ef;
+      --bg-bot: #f9d8e4;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-strong: rgba(255, 255, 255, 0.92);
+      --border: rgba(183, 110, 121, 0.24);
+      --ink: #3d232a;
+      --ink-soft: #6f4b55;
+      --rose: #b85d72;
+      --rose-deep: #8e3b50;
+      --gold: #c69756;
+      --shadow: 0 18px 45px rgba(142, 59, 80, 0.1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.7;
+    }
+
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(235, 168, 185, 0.35) 65%, transparent 100%);
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(18vh) scale(0.7);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.75;
+      }
+      85% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translateY(-105vh) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Main Content */
+    #main-content {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 22px 110px;
+    }
+
+    /* Midnight Black-Blue Hero Section */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 76px 20px 64px;
+      margin-top: 20px;
+      border-radius: 34px;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 82% 18%, rgba(92, 136, 224, 0.22), transparent 36%),
+                  radial-gradient(circle at 20% 80%, rgba(217, 107, 136, 0.14), transparent 42%),
+                  linear-gradient(180deg, #040712 0%, #081229 55%, #0c1b3b 100%);
+      color: #f6f4fa;
+      box-shadow: 0 24px 60px rgba(6, 12, 28, 0.28);
+      border: 1px solid rgba(143, 178, 245, 0.18);
+    }
+
+    #hero-fireworks {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .night-sky {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+      animation: twinkle ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.25;
+        transform: scale(0.85);
+      }
+      50% {
+        opacity: 0.95;
+        transform: scale(1.15);
+      }
+    }
+
+    .moon {
+      position: absolute;
+      top: 34px;
+      right: 42px;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fffdf5 0%, #f7e6b5 65%, #e3c27d 100%);
+      box-shadow: 0 0 28px rgba(247, 230, 181, 0.55), 0 0 65px rgba(130, 170, 255, 0.22);
+    }
+
+    .hero > :not(.night-sky):not(#hero-fireworks) {
+      position: relative;
+      z-index: 3;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #ffd4e2;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 212, 226, 0.26);
+      padding: 8px 18px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      font-weight: 600;
+      line-height: 1.08;
+      color: #fff6f9;
+      margin-bottom: 18px;
+    }
+
+    h1 span {
+      font-style: italic;
+      color: #ff9cb8;
+    }
+
+    .hero-sub {
+      max-width: 580px;
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+      color: rgba(235, 241, 255, 0.84);
+      margin-bottom: 34px;
+    }
+
+    /* Countdown */
+    .countdown-box {
+      background: rgba(12, 22, 46, 0.72);
+      border: 1px solid rgba(173, 202, 255, 0.24);
+      border-radius: 24px;
+      padding: 24px 26px 28px;
+      box-shadow: 0 18px 40px rgba(3, 7, 18, 0.45);
+      backdrop-filter: blur(14px);
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto 34px;
+    }
+
+    .countdown-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #ffafc7;
+      margin-bottom: 14px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 11px;
+    }
+
+    .time-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 15px 6px;
+    }
+
+    .time-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+
+    .time-unit {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(214, 226, 255, 0.76);
+      margin-top: 6px;
+    }
+
+    .scroll-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #2b111a;
+      background: linear-gradient(135deg, #ffc2d4, #f7a1bc);
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .scroll-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Sections */
+    section {
+      margin-top: 76px;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rose);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 600;
+      color: var(--rose-deep);
+      line-height: 1.15;
+    }
+
+    /* Love Letter */
+    .letter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: clamp(28px, 6vw, 54px);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .letter-greeting {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.85rem;
+      font-style: italic;
+      color: var(--rose-deep);
+      margin-bottom: 18px;
+    }
+
+    .letter-card p {
+      color: var(--ink);
+      font-size: 1.02rem;
+      margin-bottom: 18px;
+    }
+
+    .letter-sign {
+      margin-top: 26px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--rose-deep);
+    }
+
+    /* Bible Verse */
+    .verse-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.84), rgba(255, 240, 246, 0.74));
+      border: 1px solid rgba(198, 151, 86, 0.36);
+      border-radius: 28px;
+      padding: clamp(30px, 6vw, 52px);
+      text-align: center;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .verse-quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .verse-ref {
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rose-deep);
+    }
+
+    .verse-note {
+      margin-top: 14px;
+      font-size: 0.96rem;
+      color: var(--ink-soft);
+      max-width: 580px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Single Photo Slot at the End */
+    .gallery-single {
+      display: flex;
+      justify-content: center;
+    }
+
+    .polaroid {
+      width: 100%;
+      max-width: 390px;
+      background: #fff;
+      padding: 16px 16px 24px;
+      border-radius: 20px;
+      border: 1px solid rgba(184, 93, 114, 0.16);
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease;
+    }
+
+    .polaroid:hover {
+      transform: translateY(-6px);
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+      margin-bottom: 16px;
+      background: #fce7ee;
+    }
+
+    .polaroid-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--rose-deep);
+      margin-bottom: 4px;
+    }
+
+    .polaroid-cap {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 560px) {
+      .moon {
+        top: 20px;
+        right: 22px;
+        width: 48px;
+        height: 48px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .countdown-grid {
+        gap: 7px;
+      }
+
+      .time-card {
+        padding: 12px 4px;
+        border-radius: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
+
+  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+  <div id="main-content">
+    <header class="hero" id="hero-sky">
+      <div class="night-sky" id="night-sky" aria-hidden="true">
+        <div class="moon"></div>
+      </div>
+      <canvas id="hero-fireworks"></canvas>
+
+      <div class="eyebrow">For Nabina &bull; With All My Heart</div>
+      <h1>Happy New Year <span>2027</span>,<br />My Dearest Nabina</h1>
+      <p class="hero-sub">
+        Under a grand midnight sky, every season feels softer, brighter, and fuller of grace with you by my side.
+      </p>
+
+      <div class="countdown-box" aria-live="polite">
+        <div class="countdown-label">New Year 2027 Countdown &bull; Jan 1, 12:00 AM</div>
+        <div class="countdown-grid">
+          <div class="time-card">
+            <div class="time-num" data-unit="days">00</div>
+            <div class="time-unit">Days</div>
+          </div>
+          <div class="time-card">
+            <div class="time-num" data-unit="hours">00</div>
+            <div class="time-unit">Hours</div>
+          </div>
+          <div class="time-card">
+            <div class="time-num" data-unit="minutes">00</div>
+            <div class="time-unit">Minutes</div>
+          </div>
+          <div class="time-card">
+            <div class="time-num" data-unit="seconds">00</div>
+            <div class="time-unit">Seconds</div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#letter" class="scroll-cta">Read My Note for You &darr;</a>
+    </header>
+
+    <section id="letter">
+      <div class="section-head">
+        <span class="section-tag">A Little Letter</span>
+        <h2>Walking Into 2027 Together</h2>
+      </div>
+
+      <article class="letter-card">
+        <div class="letter-greeting">My sweet Nabina,</div>
+        <p>
+          As one year closes and a fresh one begins, the first thing my heart wants to say is thank you. Thank you for your warmth, your patience, your laughter, and the quiet comfort of simply being with you.
+        </p>
+        <p>
+          Stepping into 2027, my prayer is that we keep growing&mdash;deeper in love, stronger in faith, gentler with each other, and braver in every dream we carry together. I am so grateful to walk this new year hand in hand with you.
+        </p>
+        <div class="letter-sign">Forever yours,<br />Simon</div>
+      </article>
+    </section>
+
+    <section id="blessing">
+      <div class="section-head">
+        <span class="section-tag">Our Prayer for 2027</span>
+        <h2>Love &amp; Growth</h2>
+      </div>
+
+      <div class="verse-card">
+        <blockquote class="verse-quote">
+          &ldquo;And may the Lord make you increase and abound in love for one another and for all... so that he may establish your hearts blameless in holiness before our God and Father.&rdquo;
+        </blockquote>
+        <div class="verse-ref">1 Thessalonians 3:12&ndash;13 (ESV)</div>
+        <p class="verse-note">
+          May 2027 bring steady growth in love, peace, wisdom, and grace for both of us.
+        </p>
+      </div>
+    </section>
+
+    <section id="her-photo">
+      <div class="section-head">
+        <span class="section-tag">My Favorite View</span>
+        <h2>Always You, Nabina</h2>
+      </div>
+
+      <div class="gallery-single">
+        <figure class="polaroid">
+          <img
+            src="nabina.jpg"
+            alt="A photo of Nabina"
+          />
+          <figcaption>
+            <div class="polaroid-title">My Favorite Smile</div>
+            <div class="polaroid-cap">Out of every view in the world, seeing you smile is still my favorite one.</div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Autoplay music.mp3 when site opens (with first-interaction fallback if browser blocks autoplay)
+    const bgMusic = document.getElementById('bg-music');
+    bgMusic.volume = 0.7;
+
+    async function startBgMusic() {
+      if (!bgMusic.paused) return;
+      try {
+        await bgMusic.play();
+        cleanupInteractionListeners();
+      } catch (_) {
+        // Browser blocked autoplay until first user gesture
+      }
+    }
+
+    function cleanupInteractionListeners() {
+      document.removeEventListener('click', startBgMusic);
+      document.removeEventListener('touchstart', startBgMusic);
+      document.removeEventListener('keydown', startBgMusic);
+    }
+
+    window.addEventListener('load', startBgMusic);
+    document.addEventListener('click', startBgMusic);
+    document.addEventListener('touchstart', startBgMusic, { passive: true });
+    document.addEventListener('keydown', startBgMusic);
+
+    // Countdown to January 1, 2027 at 00:00:00 local time
+    const targetDate = new Date(2027, 0, 1, 0, 0, 0).getTime();
+
+    function pad2(n) {
+      return String(Math.max(0, n)).padStart(2, '0');
+    }
+
+    function updateCountdown() {
+      const diff = Math.max(0, targetDate - Date.now());
+      const values = {
+        days: pad2(Math.floor(diff / (1000 * 60 * 60 * 24))),
+        hours: pad2(Math.floor((diff / (1000 * 60 * 60)) % 24)),
+        minutes: pad2(Math.floor((diff / (1000 * 60)) % 60)),
+        seconds: pad2(Math.floor((diff / 1000) % 60))
+      };
+
+      for (const [unit, val] of Object.entries(values)) {
+        document.querySelectorAll(`[data-unit="${unit}"]`).forEach((el) => {
+          el.textContent = val;
+        });
+      }
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Twinkling stars inside the hero night sky
+    const nightSky = document.getElementById('night-sky');
+    for (let i = 0; i < 65; i++) {
+      const star = document.createElement('span');
+      star.className = 'star';
+      const size = 1.4 + Math.random() * 2.6;
+      star.style.width = `${size}px`;
+      star.style.height = `${size}px`;
+      star.style.top = `${Math.random() * 94}%`;
+      star.style.left = `${Math.random() * 97}%`;
+      star.style.animationDuration = `${2 + Math.random() * 3.5}s`;
+      star.style.animationDelay = `${-Math.random() * 4}s`;
+      nightSky.appendChild(star);
+    }
+
+    // Soft floating sparkles on the rest of the page
+    const sparklesContainer = document.getElementById('sparkles');
+    for (let i = 0; i < 20; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'sparkle';
+      const size = 5 + Math.random() * 9;
+      dot.style.width = `${size}px`;
+      dot.style.height = `${size}px`;
+      dot.style.left = `${Math.random() * 100}%`;
+      dot.style.animationDuration = `${11 + Math.random() * 12}s`;
+      dot.style.animationDelay = `${-Math.random() * 15}s`;
+      sparklesContainer.appendChild(dot);
+    }
+
+    // Grand automatic fireworks (rockets, trails, multi-color bursts & embers) ONLY inside #hero-sky
+    const heroSection = document.getElementById('hero-sky');
+    const canvas = document.getElementById('hero-fireworks');
+    const ctx = canvas.getContext('2d');
+    let rockets = [];
+    let particles = [];
+    let glows = [];
+
+    function resizeHeroCanvas() {
+      canvas.width = heroSection.clientWidth;
+      canvas.height = heroSection.clientHeight;
+    }
+
+    resizeHeroCanvas();
+    window.addEventListener('resize', resizeHeroCanvas);
+
+    const grandPalette = [
+      '#ff4d6d', // vibrant red
+      '#4ea8de', // bright blue
+      '#ffd166', // rich gold
+      '#c77dff', // luminous purple
+      '#52b788', // emerald green
+      '#f8f9fa', // silver white
+      '#ff9cb8'  // soft rose pink
+    ];
+
+    const styles = ['chrysanthemum', 'peony', 'willow', 'palm'];
+
+    function launchRocket() {
+      if (canvas.width === 0 || canvas.height === 0) return;
+
+      const launchX = canvas.width * (0.08 + Math.random() * 0.84);
+      const startY = canvas.height + 10;
+      const targetY = canvas.height * (0.12 + Math.random() * 0.36);
+      const driftX = (Math.random() - 0.5) * 1.6;
+      const color = grandPalette[Math.floor(Math.random() * grandPalette.length)];
+      const secondaryColor = grandPalette[Math.floor(Math.random() * grandPalette.length)];
+      const burstStyle = styles[Math.floor(Math.random() * styles.length)];
+
+      rockets.push({
+        x: launchX,
+        y: startY,
+        vx: driftX,
+        vy: -(5.6 + Math.random() * 2.8),
+        targetY,
+        color,
+        secondaryColor,
+        burstStyle,
+        trail: []
+      });
+    }
+
+    function createExplosion(rocket) {
+      const { x, y, color, secondaryColor, burstStyle } = rocket;
+
+      // Soft glowing festival smoke/light bloom at burst point
+      glows.push({
+        x,
+        y,
+        radius: 18,
+        maxRadius: 95 + Math.random() * 55,
+        alpha: 0.34,
+        color
+      });
+
+      const count = burstStyle === 'willow' ? 95 : 78;
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+        let speed = 2.2 + Math.random() * 4.6;
+        let gravity = 0.048;
+        let drag = 0.985;
+        let decay = 0.011 + Math.random() * 0.008;
+        let size = 2.1 + Math.random() * 2.2;
+        let sparkle = Math.random() < 0.25;
+
+        if (burstStyle === 'willow') {
+          speed = 1.8 + Math.random() * 3.6;
+          gravity = 0.072;
+          drag = 0.978;
+          decay = 0.0085 + Math.random() * 0.006;
+          size = 1.8 + Math.random() * 1.6;
+        } else if (burstStyle === 'palm') {
+          const palmAngle = -Math.PI * 0.85 + Math.random() * Math.PI * 0.7;
+          speed = 3.2 + Math.random() * 3.8;
+          gravity = 0.068;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(palmAngle) * speed,
+            vy: Math.sin(palmAngle) * speed,
+            gravity,
+            drag,
+            alpha: 1,
+            decay,
+            size,
+            sparkle,
+            isEmber: true,
+            color: i % 2 === 0 ? color : secondaryColor,
+            trail: []
+          });
+          continue;
+        } else if (burstStyle === 'chrysanthemum') {
+          speed = 2.6 + Math.random() * 4.4;
+          size = 2.0 + Math.random() * 1.9;
+        }
+
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          gravity,
+          drag,
+          alpha: 1,
+          decay,
+          size,
+          sparkle,
+          isEmber: burstStyle === 'willow' || Math.random() < 0.35,
+          color: i % 3 === 0 ? secondaryColor : color,
+          trail: []
+        });
+      }
+    }
+
+    // Launch an immediate opening volley and continue launching continuously inside #hero-sky
+    launchRocket();
+    setTimeout(launchRocket, 240);
+    setTimeout(launchRocket, 520);
+    setInterval(() => {
+      launchRocket();
+      if (Math.random() < 0.65) {
+        setTimeout(launchRocket, 280);
+      }
+      if (Math.random() < 0.35) {
+        setTimeout(launchRocket, 560);
+      }
+    }, 1100);
+
+    function animateHeroFireworks() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Glowing festival haze blooms
+      glows = glows.filter((g) => g.alpha > 0.01);
+      for (const g of glows) {
+        g.radius += (g.maxRadius - g.radius) * 0.04;
+        g.alpha *= 0.965;
+
+        const grad = ctx.createRadialGradient(g.x, g.y, 2, g.x, g.y, g.radius);
+        grad.addColorStop(0, g.color);
+        grad.addColorStop(1, 'transparent');
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, g.alpha);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(g.x, g.y, g.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Rising rockets with glowing trails
+      const activeRockets = [];
+      for (const r of rockets) {
+        r.trail.push({ x: r.x, y: r.y });
+        if (r.trail.length > 10) r.trail.shift();
+
+        r.x += r.vx;
+        r.y += r.vy;
+        r.vy += 0.055;
+
+        // Draw rocket trail
+        for (let i = 0; i < r.trail.length; i++) {
+          const pt = r.trail[i];
+          const ratio = (i + 1) / r.trail.length;
+          ctx.save();
+          ctx.globalAlpha = ratio * 0.7;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, Math.max(1, r.size || 2.2) * ratio, 0, Math.PI * 2);
+          ctx.fillStyle = i > r.trail.length - 3 ? '#fff3b0' : r.color;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Draw rocket head
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 2.8, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowColor = r.color;
+        ctx.shadowBlur = 10;
+        ctx.fill();
+        ctx.restore();
+
+        if (r.vy >= -0.4 || r.y <= r.targetY) {
+          createExplosion(r);
+        } else {
+          activeRockets.push(r);
+        }
+      }
+      rockets = activeRockets;
+
+      // Exploding bursts & cascading embers
+      particles = particles.filter((p) => p.alpha > 0.02);
+      for (const p of particles) {
+        p.trail.push({ x: p.x, y: p.y });
+        const maxTrail = p.isEmber ? 8 : 5;
+        if (p.trail.length > maxTrail) p.trail.shift();
+
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= p.drag;
+        p.vy *= p.drag;
+        p.alpha -= p.decay;
+
+        for (let i = 0; i < p.trail.length; i++) {
+          const t = p.trail[i];
+          const ratio = (i + 1) / p.trail.length;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha * ratio * 0.55);
+          ctx.beginPath();
+          ctx.arc(t.x, t.y, p.size * ratio * 0.85, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        const flicker = p.sparkle ? 0.55 + 0.45 * Math.sin(Date.now() * 0.03 + p.x) : 1;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha * flicker);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = p.sparkle && Math.random() < 0.4 ? '#ffffff' : p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 8;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animateHeroFireworks);
+    }
+
+    animateHeroFireworks();
+  </script>
+</body>
+</html>
