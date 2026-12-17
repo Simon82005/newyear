@@ -144,6 +144,34 @@
       }
     }
 
+    /* Gentle Shooting Star */
+    .shooting-star {
+      position: absolute;
+      height: 2px;
+      width: 110px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 214, 228, 0.45) 45%, transparent 100%);
+      border-radius: 999px;
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.75));
+      opacity: 0;
+      transform: rotate(-28deg);
+      animation: shoot 1.35s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes shoot {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(-28deg) scaleX(0.4);
+      }
+      18% {
+        opacity: 0.95;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-340px, 180px) rotate(-28deg) scaleX(1.1);
+      }
+    }
+
     .moon {
       position: absolute;
       top: 34px;
@@ -172,6 +200,13 @@
       border-radius: 999px;
       margin-bottom: 22px;
       backdrop-filter: blur(8px);
+      transition: background 0.6s ease, color 0.6s ease, border-color 0.6s ease;
+    }
+
+    .eyebrow.celebrating {
+      color: #fff6d6;
+      background: rgba(255, 198, 120, 0.18);
+      border-color: rgba(255, 218, 145, 0.52);
     }
 
     h1 {
@@ -267,9 +302,20 @@
       box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
     }
 
-    /* Sections */
+    /* Sections + Soft Scroll-In Reveal */
     section {
       margin-top: 76px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .section-head {
@@ -378,7 +424,7 @@
       width: 100%;
       max-width: 390px;
       background: #fff;
-      padding: 16px 16px 24px;
+      padding: 16px 16px 26px;
       border-radius: 20px;
       border: 1px solid rgba(184, 93, 114, 0.16);
       box-shadow: var(--shadow);
@@ -411,6 +457,17 @@
       font-size: 0.9rem;
       color: var(--ink-soft);
       line-height: 1.5;
+    }
+
+    .polaroid-closing {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(184, 93, 114, 0.14);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.12rem;
+      font-style: italic;
+      color: var(--rose);
+      line-height: 1.4;
     }
 
     @media (max-width: 560px) {
@@ -446,14 +503,14 @@
       </div>
       <canvas id="hero-fireworks"></canvas>
 
-      <div class="eyebrow">For Nabina &bull; With All My Heart</div>
+      <div class="eyebrow" id="hero-badge">For Nabina &bull; With All My Heart</div>
       <h1>Happy New Year <span>2027</span>,<br />My Dearest Nabina</h1>
       <p class="hero-sub">
         Under a grand midnight sky, every season feels softer, brighter, and fuller of grace with you by my side.
       </p>
 
       <div class="countdown-box" aria-live="polite">
-        <div class="countdown-label">New Year 2027 Countdown &bull; Jan 1, 12:00 AM</div>
+        <div class="countdown-label" id="countdown-label">New Year 2027 Countdown &bull; Jan 1, 12:00 AM</div>
         <div class="countdown-grid">
           <div class="time-card">
             <div class="time-num" data-unit="days">00</div>
@@ -477,7 +534,7 @@
       <a href="#letter" class="scroll-cta">Read My Note for You &darr;</a>
     </header>
 
-    <section id="letter">
+    <section id="letter" class="reveal">
       <div class="section-head">
         <span class="section-tag">A Little Letter</span>
         <h2>Walking Into 2027 Together</h2>
@@ -495,7 +552,7 @@
       </article>
     </section>
 
-    <section id="blessing">
+    <section id="blessing" class="reveal">
       <div class="section-head">
         <span class="section-tag">Our Prayer for 2027</span>
         <h2>Love &amp; Growth</h2>
@@ -512,7 +569,7 @@
       </div>
     </section>
 
-    <section id="her-photo">
+    <section id="her-photo" class="reveal">
       <div class="section-head">
         <span class="section-tag">My Favorite View</span>
         <h2>Always You, Nabina</h2>
@@ -527,6 +584,7 @@
           <figcaption>
             <div class="polaroid-title">My Favorite Smile</div>
             <div class="polaroid-cap">Out of every view in the world, seeing you smile is still my favorite one.</div>
+            <div class="polaroid-closing">Here&rsquo;s to every sunrise and new beginning we meet together in 2027.</div>
           </figcaption>
         </figure>
       </div>
@@ -559,20 +617,25 @@
     document.addEventListener('touchstart', startBgMusic, { passive: true });
     document.addEventListener('keydown', startBgMusic);
 
-    // Countdown to January 1, 2027 at 00:00:00 local time
+    // Countdown to January 1, 2027 at 00:00:00 local time + Midnight Celebration switch
     const targetDate = new Date(2027, 0, 1, 0, 0, 0).getTime();
+    const heroBadge = document.getElementById('hero-badge');
+    const countdownLabel = document.getElementById('countdown-label');
+    let midnightReached = false;
 
     function pad2(n) {
       return String(Math.max(0, n)).padStart(2, '0');
     }
 
     function updateCountdown() {
-      const diff = Math.max(0, targetDate - Date.now());
+      const diff = targetDate - Date.now();
+      const remaining = Math.max(0, diff);
+
       const values = {
-        days: pad2(Math.floor(diff / (1000 * 60 * 60 * 24))),
-        hours: pad2(Math.floor((diff / (1000 * 60 * 60)) % 24)),
-        minutes: pad2(Math.floor((diff / (1000 * 60)) % 60)),
-        seconds: pad2(Math.floor((diff / 1000) % 60))
+        days: pad2(Math.floor(remaining / (1000 * 60 * 60 * 24))),
+        hours: pad2(Math.floor((remaining / (1000 * 60 * 60)) % 24)),
+        minutes: pad2(Math.floor((remaining / (1000 * 60)) % 60)),
+        seconds: pad2(Math.floor((remaining / 1000) % 60))
       };
 
       for (const [unit, val] of Object.entries(values)) {
@@ -580,12 +643,38 @@
           el.textContent = val;
         });
       }
+
+      if (diff <= 0 && !midnightReached) {
+        midnightReached = true;
+        heroBadge.textContent = 'Welcome to 2027, Nabina';
+        heroBadge.classList.add('celebrating');
+        countdownLabel.textContent = 'Happy New Year 2027!';
+      }
     }
 
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Twinkling stars inside the hero night sky
+    // Soft scroll-in reveal for each section
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+      revealItems.forEach((el) => observer.observe(el));
+    } else {
+      revealItems.forEach((el) => el.classList.add('visible'));
+    }
+
+    // Twinkling stars + occasional gentle shooting stars inside the hero night sky
     const nightSky = document.getElementById('night-sky');
     for (let i = 0; i < 65; i++) {
       const star = document.createElement('span');
@@ -599,6 +688,20 @@
       star.style.animationDelay = `${-Math.random() * 4}s`;
       nightSky.appendChild(star);
     }
+
+    function spawnShootingStar() {
+      const s = document.createElement('span');
+      s.className = 'shooting-star';
+      s.style.top = `${6 + Math.random() * 38}%`;
+      s.style.left = `${38 + Math.random() * 58}%`;
+      nightSky.appendChild(s);
+      setTimeout(() => s.remove(), 1450);
+    }
+
+    setTimeout(spawnShootingStar, 2600);
+    setInterval(() => {
+      if (Math.random() < 0.72) spawnShootingStar();
+    }, 5200);
 
     // Soft floating sparkles on the rest of the page
     const sparklesContainer = document.getElementById('sparkles');
@@ -669,7 +772,6 @@
     function createExplosion(rocket) {
       const { x, y, color, secondaryColor, burstStyle } = rocket;
 
-      // Soft glowing festival smoke/light bloom at burst point
       glows.push({
         x,
         y,
@@ -739,7 +841,6 @@
       }
     }
 
-    // Launch an immediate opening volley and continue launching continuously inside #hero-sky
     launchRocket();
     setTimeout(launchRocket, 240);
     setTimeout(launchRocket, 520);
@@ -756,7 +857,6 @@
     function animateHeroFireworks() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Glowing festival haze blooms
       glows = glows.filter((g) => g.alpha > 0.01);
       for (const g of glows) {
         g.radius += (g.maxRadius - g.radius) * 0.04;
@@ -775,7 +875,6 @@
         ctx.restore();
       }
 
-      // Rising rockets with glowing trails
       const activeRockets = [];
       for (const r of rockets) {
         r.trail.push({ x: r.x, y: r.y });
@@ -785,7 +884,6 @@
         r.y += r.vy;
         r.vy += 0.055;
 
-        // Draw rocket trail
         for (let i = 0; i < r.trail.length; i++) {
           const pt = r.trail[i];
           const ratio = (i + 1) / r.trail.length;
@@ -798,7 +896,6 @@
           ctx.restore();
         }
 
-        // Draw rocket head
         ctx.save();
         ctx.beginPath();
         ctx.arc(r.x, r.y, 2.8, 0, Math.PI * 2);
@@ -816,7 +913,6 @@
       }
       rockets = activeRockets;
 
-      // Exploding bursts & cascading embers
       particles = particles.filter((p) => p.alpha > 0.02);
       for (const p of particles) {
         p.trail.push({ x: p.x, y: p.y });
